@@ -1,0 +1,29 @@
+services:
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    environment:
+      MINIO_ROOT_USER: festas
+      MINIO_ROOT_PASSWORD: festassecret
+    volumes:
+      - festas_minio:/data
+
+  # Cria o bucket "festas" na subida (idempotente)
+  minio-init:
+    image: minio/mc:latest
+    depends_on:
+      - minio
+    entrypoint: >
+      /bin/sh -c "
+      sleep 3;
+      mc alias set local http://minio:9000 festas festassecret;
+      mc mb -p local/festas || true;
+      mc anonymous set download local/festas || true;
+      exit 0;
+      "
+
+volumes:
+  festas_minio:

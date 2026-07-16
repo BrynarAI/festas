@@ -30,12 +30,23 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
-.env*
+# env files
+.env
+.env.local
+.env.*.local
+!.env.example
 
 # vercel
 .vercel
 
+# uploads
+/public/uploads/objects/*
+!/public/uploads/objects/.gitkeep
+/public/uploads/items/*
+!/public/uploads/items/.gitkeep
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+/src/generated/prisma

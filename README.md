@@ -1,36 +1,56 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Festas
 
-## Getting Started
+SaaS para **locadoras de festa** + vitrine pública em **`/loja`** (URL fixa, uma loja).
 
-First, run the development server:
+## Duas faces
+
+| URL | Quem | Função |
+|-----|------|--------|
+| `/app/*` | Locadora | Admin: catálogo, estoque, festas, manutenção, equipe |
+| `/loja` | Cliente final | Ecommerce de aluguel: escolher data, itens, pedido (+ Stripe) |
+| `/billing` | OWNER | Assinatura SaaS do Festas |
+
+`STOREFRONT_ORG_SLUG` no `.env` aponta qual Organization alimenta `/loja` (ex.: `locadora-alegria`).
+
+## Imagens
+
+- **Catálogo (`RentalObject`)**: 1 foto (capa) — obrigatória para boa vitrine
+- **Unidade (`InventoryItem`)**: 1 foto **opcional** — se vazia, usa a do tipo
+- Storage: **MinIO** (S3-compatible) via `UPLOAD_DRIVER=s3`
+
+## MinIO
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+docker compose up -d
+# API :9000  · console :9001  · user/pass: festas / festassecret
+# bucket público de leitura: festas
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Env:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+UPLOAD_DRIVER=s3
+S3_ENDPOINT=http://127.0.0.1:9000
+S3_ACCESS_KEY=festas
+S3_SECRET_KEY=festassecret
+S3_BUCKET=festas
+S3_PUBLIC_URL=http://127.0.0.1:9000/festas
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Stripe (dois fluxos)
 
-## Learn More
+1. **SaaS** — locadora assina Essencial/Profissional em `/billing` (subscription + webhook `kind` implícito via subscription)
+2. **Aluguel** — cliente em `/loja` ou admin na festa gera Checkout `mode=payment` com `metadata.kind=party_rental`
 
-To learn more about Next.js, take a look at the following resources:
+## Setup
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+cp .env.example .env
+docker compose up -d          # MinIO
+npx prisma dev --name festas -d
+npx prisma db push
+npm run db:seed
+npm run dev
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Demo: `dono@festas.app` / `demo1234` · vitrine: http://localhost:3000/loja

@@ -1,0 +1,245 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum MembershipRole {
+  OWNER
+  MANAGER
+  STAFF
+}
+
+enum Plan {
+  NONE
+  ESSENCIAL
+  PROFISSIONAL
+}
+
+enum SubscriptionStatus {
+  NONE
+  TRIALING
+  ACTIVE
+  PAST_DUE
+  CANCELED
+}
+
+enum ItemStatus {
+  AVAILABLE
+  IN_USE
+  UNDER_MAINTENANCE
+}
+
+enum AssignmentStatus {
+  RESERVED
+  DELIVERED
+  RETURNED
+  CANCELED
+}
+
+enum MaintenanceType {
+  DAMAGE
+  CLEANING
+  MISSING_PART
+  OTHER
+}
+
+enum MaintenanceStatus {
+  PENDING
+  IN_PROGRESS
+  COMPLETED
+}
+
+enum PartyPaymentMethod {
+  CASH
+  PIX
+  CARD
+  STRIPE
+}
+
+enum PartyPaymentStatus {
+  UNPAID
+  PARTIAL
+  PAID
+  REFUNDED
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  memberships      Membership[]
+  maintenanceLogs  MaintenanceLog[]
+  partyPayments    PartyPayment[]
+}
+
+model Organization {
+  id                   String             @id @default(cuid())
+  name                 String
+  slug                 String             @unique
+  trialEndsAt          DateTime
+  stripeCustomerId     String?            @unique
+  stripeSubscriptionId String?            @unique
+  plan                 Plan               @default(NONE)
+  subscriptionStatus   SubscriptionStatus @default(TRIALING)
+  createdAt            DateTime           @default(now())
+  updatedAt            DateTime           @updatedAt
+
+  memberships Membership[]
+  clients     Client[]
+  objects     RentalObject[]
+  parties     Party[]
+}
+
+model Membership {
+  id             String         @id @default(cuid())
+  userId         String
+  organizationId String
+  role           MembershipRole
+  createdAt      DateTime       @default(now())
+
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, organizationId])
+  @@index([organizationId])
+}
+
+model Client {
+  id             String   @id @default(cuid())
+  organizationId String
+  name           String
+  phone          String
+  email          String?
+  dob            DateTime?
+  notes          String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  parties      Party[]
+
+  @@index([organizationId])
+  @@index([organizationId, name])
+}
+
+/// Catálogo de tipos alugáveis (ex.: mesa, cadeira, pula-pula)
+model RentalObject {
+  id             String   @id @default(cuid())
+  organizationId String
+  name           String
+  description    String   @default("")
+  rentPriceCents Int      @default(0)
+  imageUrl       String?
+  active         Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization Organization    @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  items        InventoryItem[]
+
+  @@index([organizationId])
+  @@unique([organizationId, name])
+}
+
+/// Unidade física rastreável
+model InventoryItem {
+  id         String     @id @default(cuid())
+  objectId   String
+  identifier String
+  status     ItemStatus @default(AVAILABLE)
+  imageUrl   String?
+  notes      String?
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime   @updatedAt
+
+  object       RentalObject          @relation(fields: [objectId], references: [id], onDelete: Cascade)
+  assignments  ItemAssignment[]
+  maintenance  MaintenanceLog[]
+
+  @@unique([objectId, identifier])
+  @@index([objectId])
+  @@index([status])
+}
+
+model Party {
+  id             String             @id @default(cuid())
+  organizationId String
+  clientId       String
+  title          String             @default("")
+  eventDate      DateTime
+  eventEnd       DateTime?
+  totalCents     Int                @default(0)
+  paymentStatus  PartyPaymentStatus @default(UNPAID)
+  notes          String             @default("")
+  stripeSessionId String?
+  createdAt      DateTime           @default(now())
+  updatedAt      DateTime           @updatedAt
+
+  organization Organization    @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  client       Client          @relation(fields: [clientId], references: [id], onDelete: Restrict)
+  assignments  ItemAssignment[]
+  payments     PartyPayment[]
+
+  @@index([organizationId])
+  @@index([clientId])
+  @@index([eventDate])
+}
+
+model ItemAssignment {
+  id        String           @id @default(cuid())
+  itemId    String
+  partyId   String
+  status    AssignmentStatus @default(RESERVED)
+  unitPriceCents Int         @default(0)
+  createdAt DateTime         @default(now())
+  updatedAt DateTime         @updatedAt
+
+  item  InventoryItem @relation(fields: [itemId], references: [id], onDelete: Restrict)
+  party Party         @relation(fields: [partyId], references: [id], onDelete: Cascade)
+
+  @@index([itemId])
+  @@index([partyId])
+  @@index([status])
+}
+
+model MaintenanceLog {
+  id          String            @id @default(cuid())
+  itemId      String
+  description String
+  type        MaintenanceType
+  status      MaintenanceStatus @default(PENDING)
+  loggedAt    DateTime          @default(now())
+  resolvedAt  DateTime?
+  createdById String
+
+  item      InventoryItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  createdBy User          @relation(fields: [createdById], references: [id], onDelete: Restrict)
+
+  @@index([itemId])
+  @@index([status])
+}
+
+model PartyPayment {
+  id              String             @id @default(cuid())
+  partyId         String
+  amountCents     Int
+  method          PartyPaymentMethod
+  note            String             @default("")
+  receivedAt      DateTime           @default(now())
+  stripePaymentId String?
+  recordedById    String?
+  createdAt       DateTime           @default(now())
+
+  party      Party @relation(fields: [partyId], references: [id], onDelete: Cascade)
+  recordedBy User? @relation(fields: [recordedById], references: [id], onDelete: SetNull)
+
+  @@index([partyId])
+}
