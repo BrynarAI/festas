@@ -4,7 +4,7 @@ import { logoutAction } from "@/actions/auth";
 import type { MembershipRole } from "@/generated/prisma/client";
 
 const links: { href: string; label: string; roles: MembershipRole[] }[] = [
-  { href: "/app/dashboard", label: "Dashboard", roles: ["OWNER", "MANAGER", "STAFF"] },
+  { href: "/app/dashboard", label: "Painel", roles: ["OWNER", "MANAGER", "STAFF"] },
   { href: "/app/parties", label: "Festas", roles: ["OWNER", "MANAGER", "STAFF"] },
   { href: "/app/clients", label: "Clientes", roles: ["OWNER", "MANAGER", "STAFF"] },
   { href: "/app/catalog", label: "Catálogo", roles: ["OWNER", "MANAGER"] },

@@ -1,3 +1,4 @@
+import { hasStripeConfig } from "@/lib/env";
 import { Brand } from "@/components/brand";
 import Link from "next/link";
 import { getStorefrontOrganization } from "@/lib/storefront";
@@ -52,7 +53,7 @@ export default async function LojaPage() {
           </Link>
         </div>
       </div>
-      <StorefrontShop orgName={org.name} products={products} />
+      <StorefrontShop orgName={org.name} products={products} payOnline={hasStripeConfig()} />
     </div>
   );
 }

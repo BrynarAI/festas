@@ -1,3 +1,4 @@
+import { maintenanceStatusLabel, maintenanceTypeLabel } from "@/lib/labels";
 import { requireOrgAccess } from "@/lib/session";
 import { prisma } from "@/lib/db";
 import {
@@ -35,7 +36,7 @@ export default async function MaintenancePage() {
                 {l.item.object.name} · {l.item.identifier}
               </div>
               <div className="text-muted">
-                {l.type} · {l.status} · {l.description}
+                {maintenanceTypeLabel[l.type]} · {maintenanceStatusLabel[l.status]} · {l.description}
               </div>
             </div>
             {l.status !== "COMPLETED" && (
@@ -54,7 +55,7 @@ export default async function MaintenancePage() {
         ))}
       </ul>
       <form action={createMaintenanceAction} className="grid max-w-md gap-3 rounded-2xl border border-border bg-card p-5">
-        <h2 className="font-display text-xl">Abrir OS</h2>
+        <h2 className="font-display text-xl">Registrar problema</h2>
         <select name="itemId" required className="rounded-xl border px-3 py-2 text-sm" defaultValue="">
           <option value="" disabled>
             Item

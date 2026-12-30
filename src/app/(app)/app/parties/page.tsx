@@ -1,3 +1,4 @@
+import { paymentStatusLabel } from "@/lib/labels";
 import Link from "next/link";
 import { requireOrgAccess } from "@/lib/session";
 import { prisma } from "@/lib/db";
@@ -36,7 +37,7 @@ export default async function PartiesPage() {
                 </div>
               </div>
               <div className="text-sm">
-                {formatBRL(p.totalCents)} · {p.paymentStatus}
+                {formatBRL(p.totalCents)} · {paymentStatusLabel[p.paymentStatus]}
               </div>
             </Link>
           </li>

@@ -1,3 +1,4 @@
+import { paymentStatusLabel } from "@/lib/labels";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/db";
@@ -35,12 +36,12 @@ export default async function PedidoPage({
         <h1 className="mt-4 font-display text-3xl">Pedido recebido</h1>
         {sp.paid && (
           <p className="mt-3 rounded-xl bg-ok/10 px-4 py-3 text-sm text-ok">
-            Pagamento Stripe confirmado (via webhook).
+            Pagamento confirmado.
           </p>
         )}
         {sp.canceled && (
           <p className="mt-3 rounded-xl bg-accent/10 px-4 py-3 text-sm text-accent">
-            Checkout cancelado — a reserva permanece; a locadora pode cobrar depois.
+            Pagamento cancelado. A reserva continua e a locadora pode cobrar depois.
           </p>
         )}
         <div className="mt-6 rounded-2xl border border-border bg-card p-5 text-sm">
@@ -52,7 +53,7 @@ export default async function PedidoPage({
           </p>
           <p className="mt-3">
             Total {formatBRL(party.totalCents)} · Pago {formatBRL(paid)} ·{" "}
-            {party.paymentStatus}
+            {paymentStatusLabel[party.paymentStatus]}
           </p>
           <ul className="mt-4 space-y-2">
             {party.assignments.map((a) => (
@@ -66,7 +67,7 @@ export default async function PedidoPage({
           </ul>
         </div>
         <p className="mt-6 text-sm text-muted">
-          A locadora vê este pedido em <strong>Festas</strong> no painel admin.
+          A locadora já recebeu o seu pedido e vai entrar em contato.
         </p>
       </div>
     </div>

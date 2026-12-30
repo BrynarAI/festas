@@ -27,7 +27,7 @@ export default async function ClientsPage() {
         <h2 className="font-display text-xl">Novo cliente</h2>
         <input name="name" required placeholder="Nome" className="rounded-xl border px-3 py-2 text-sm" />
         <input name="phone" required placeholder="Telefone" className="rounded-xl border px-3 py-2 text-sm" />
-        <input name="email" type="email" placeholder="E-mail (p/ Stripe)" className="rounded-xl border px-3 py-2 text-sm" />
+        <input name="email" type="email" placeholder="E-mail (opcional)" className="rounded-xl border px-3 py-2 text-sm" />
         <button type="submit" className="rounded-xl bg-brand px-4 py-2 text-sm text-white">
           Salvar
         </button>

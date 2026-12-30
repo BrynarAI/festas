@@ -17,9 +17,11 @@ export type StoreProduct = {
 export function StorefrontShop({
   orgName,
   products,
+  payOnline,
 }: {
   orgName: string;
   products: StoreProduct[];
+  payOnline: boolean;
 }) {
   const [selected, setSelected] = useState<Record<string, boolean>>({});
   const [error, setError] = useState<string | null>(null);
@@ -41,8 +43,7 @@ export function StorefrontShop({
         <p className="text-sm uppercase tracking-wide text-muted">Loja</p>
         <h1 className="font-display text-4xl text-brand-dark">{orgName}</h1>
         <p className="mt-2 max-w-xl text-muted">
-          Escolha a data da festa, selecione os itens disponíveis e finalize o pedido.
-          URL fixa: <code className="text-foreground">/loja</code>
+          Escolha a data da festa, selecione os itens disponíveis e envie o pedido.
         </p>
       </header>
 
@@ -136,7 +137,7 @@ export function StorefrontShop({
             <input
               name="email"
               type="email"
-              placeholder="E-mail (para recibimento Stripe)"
+              placeholder="E-mail (opcional)"
               className="rounded-xl border px-3 py-2 text-sm"
             />
             <textarea
@@ -144,10 +145,12 @@ export function StorefrontShop({
               placeholder="Observações"
               className="rounded-xl border px-3 py-2 text-sm"
             />
-            <label className="flex items-center gap-2 text-sm">
-              <input type="checkbox" name="payOnline" value="1" defaultChecked />
-              Pagar agora com Stripe (se configurado)
-            </label>
+            {payOnline && (
+              <label className="flex items-center gap-2 text-sm">
+                <input type="checkbox" name="payOnline" value="1" defaultChecked />
+                Pagar agora, online
+              </label>
+            )}
             {error && <p className="text-sm text-danger">{error}</p>}
             <button
               type="submit"

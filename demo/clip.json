@@ -1,0 +1,82 @@
+{
+ "name": "festanaagenda-clip",
+ "baseUrl": "http://localhost:3302",
+ "gifFps": 6,
+ "gifWidth": 720,
+ "steps": [
+  {
+   "goto": "/loja",
+   "caption": "O cliente pede pela loja online",
+   "wait": 2500
+  },
+  {
+   "click": "button:has-text('Mesa redonda')",
+   "caption": "Escolhe os itens",
+   "wait": 700
+  },
+  {
+   "click": "button:has-text('Cadeira tiffany')",
+   "wait": 700
+  },
+  {
+   "click": "button:has-text('Arco de balões')",
+   "wait": 1200
+  },
+  {
+   "fill": {
+    "into": "input[name=eventDate]",
+    "value": "2027-01-11T15:00"
+   },
+   "caption": "A data e o contato",
+   "wait": 500
+  },
+  {
+   "type": {
+    "into": "input[name=name]",
+    "text": "Marcos Vieira"
+   },
+   "wait": 200
+  },
+  {
+   "type": {
+    "into": "input[name=phone]",
+    "text": "(11) 90000-0005"
+   },
+   "wait": 400
+  },
+  {
+   "click": "button:has-text('Confirmar pedido')",
+   "wait": 3000,
+   "waitFor": "h1:has-text('Pedido recebido')",
+   "caption": "Pedido enviado, com os itens reservados"
+  },
+  {
+   "goto": "/login",
+   "wait": 600
+  },
+  {
+   "type": {
+    "into": "input[type=email]",
+    "text": "dono@festanaagenda.app"
+   },
+   "wait": 200
+  },
+  {
+   "type": {
+    "into": "input[type=password]",
+    "text": "demo1234"
+   },
+   "wait": 200
+  },
+  {
+   "click": "button[type=submit]",
+   "wait": 1500,
+   "waitFor": "main h1:has-text('Painel')"
+  },
+  {
+   "click": "aside nav a[href='/app/parties']",
+   "caption": "E ele cai direto na agenda",
+   "wait": 3000
+  }
+ ]
+}

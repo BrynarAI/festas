@@ -1,3 +1,4 @@
+import { paymentStatusLabel } from "@/lib/labels";
 import Link from "next/link";
 import { requireOrgAccess } from "@/lib/session";
 import { prisma } from "@/lib/db";
@@ -46,14 +47,14 @@ export default async function DashboardPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="font-display text-3xl">Dashboard</h1>
+        <h1 className="font-display text-3xl">Painel</h1>
         <p className="text-muted">{org.name}</p>
       </div>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Stat label="Disponíveis" value={String(statusMap.AVAILABLE ?? 0)} />
-        <Stat label="Em uso" value={String(statusMap.IN_USE ?? 0)} />
+        <Stat label="Reservados" value={String(statusMap.IN_USE ?? 0)} />
         <Stat label="Manutenção" value={String(statusMap.UNDER_MAINTENANCE ?? 0)} />
-        <Stat label="OS abertas" value={String(maintenance)} />
+        <Stat label="Consertos pendentes" value={String(maintenance)} />
       </div>
 
       <section className="grid gap-6 lg:grid-cols-2">
@@ -83,7 +84,7 @@ export default async function DashboardPage() {
                   {p.client.name}
                 </Link>
                 <span>
-                  {formatBRL(p.totalCents)} · {p.paymentStatus}
+                  {formatBRL(p.totalCents)} · {paymentStatusLabel[p.paymentStatus]}
                 </span>
               </li>
             ))}

@@ -1,17 +1,68 @@
 {
  "name": "festanaagenda-tour",
- "baseUrl": "https://festanaagenda.jezreel.dev",
- "gifFps": 8,
+ "baseUrl": "http://localhost:3302",
+ "gifFps": 6,
+ "gifWidth": 720,
  "steps": [
   {
    "goto": "/",
-   "caption": "Festa na Agenda: sistema para locadora de festa",
-   "wait": 1500
+   "caption": "Festa na Agenda: o sistema da locadora de festa",
+   "wait": 2800
   },
   {
-   "click": "a[href='/login']",
-   "caption": "Entre com a conta de demonstração",
-   "wait": 1500
+   "scroll": 450,
+   "wait": 1800
+  },
+  {
+   "goto": "/loja",
+   "caption": "O cliente pede pela loja online",
+   "wait": 2500
+  },
+  {
+   "click": "button:has-text('Mesa redonda')",
+   "caption": "Escolhe os itens",
+   "wait": 700
+  },
+  {
+   "click": "button:has-text('Cadeira tiffany')",
+   "wait": 700
+  },
+  {
+   "click": "button:has-text('Arco de balões')",
+   "wait": 1200
+  },
+  {
+   "fill": {
+    "into": "input[name=eventDate]",
+    "value": "2027-01-11T15:00"
+   },
+   "caption": "A data e o contato",
+   "wait": 500
+  },
+  {
+   "type": {
+    "into": "input[name=name]",
+    "text": "Marcos Vieira"
+   },
+   "wait": 200
+  },
+  {
+   "type": {
+    "into": "input[name=phone]",
+    "text": "(11) 90000-0005"
+   },
+   "wait": 400
+  },
+  {
+   "click": "button:has-text('Confirmar pedido')",
+   "wait": 3000,
+   "waitFor": "h1:has-text('Pedido recebido')",
+   "caption": "Pedido enviado, com os itens reservados"
+  },
+  {
+   "goto": "/login",
+   "caption": "Do lado da locadora",
+   "wait": 1200
   },
   {
    "type": {
@@ -29,32 +80,300 @@
   },
   {
    "click": "button[type=submit]",
-   "wait": 2000,
-   "waitFor": "nav"
+   "wait": 2500,
+   "waitFor": "main h1:has-text('Painel')"
   },
   {
-   "click": "a[href='/app/parties']",
-   "caption": "As festas marcadas",
-   "wait": 1500
+   "caption": "Painel: peças disponíveis, festas da semana e quanto falta receber",
+   "wait": 4200
   },
   {
-   "click": "a[href='/app/catalog']",
-   "caption": "O catálogo do que você aluga",
-   "wait": 1500
+   "click": "aside nav a[href='/app/parties']",
+   "caption": "O pedido da loja já está na agenda",
+   "wait": 2500
   },
   {
-   "click": "a[href='/app/inventory']",
-   "caption": "Cada peça e a situação dela",
-   "wait": 1500
+   "click": "main a:has-text('Marcos Vieira')",
+   "caption": "Abra a festa",
+   "wait": 2200
   },
   {
-   "goto": "/loja",
-   "caption": "A vitrine onde o cliente faz o pedido",
-   "wait": 1500
+   "type": {
+    "into": "input[name=amount]",
+    "text": "100,00"
+   },
+   "wait": 300,
+   "caption": "Registre o sinal"
+  },
+  {
+   "type": {
+    "into": "input[name=note]",
+    "text": "Sinal"
+   },
+   "wait": 300
+  },
+  {
+   "click": "main button:has-text('Registrar pagamento')",
+   "wait": 2500
+  },
+  {
+   "caption": "Total, pago e o que falta, sempre à vista",
+   "wait": 2500
+  },
+  {
+   "scroll": -600,
+   "wait": 500
+  },
+  {
+   "select": {
+    "from": "main select[name=status] >> nth=0",
+    "label": "Entregue"
+   },
+   "caption": "Na entrega, marque cada peça",
+   "wait": 600
+  },
+  {
+   "click": "main button:text-is('OK') >> nth=0",
+   "wait": 2000
+  },
+  {
+   "click": "aside nav a[href='/app/clients']",
+   "caption": "Cadastro de clientes",
+   "wait": 2200
+  },
+  {
+   "type": {
+    "into": "input[name=name]",
+    "text": "Paula Nunes"
+   },
+   "wait": 200
+  },
+  {
+   "type": {
+    "into": "input[name=phone]",
+    "text": "(11) 90000-0006"
+   },
+   "wait": 200
+  },
+  {
+   "click": "main button:has-text('Salvar')",
+   "wait": 2000
+  },
+  {
+   "click": "aside nav a[href='/app/parties']",
+   "caption": "Ou marque a festa por telefone",
+   "wait": 2200
+  },
+  {
+   "scroll": 900,
+   "wait": 500
+  },
+  {
+   "select": {
+    "from": "main select[name=clientId]",
+    "label": "Paula Nunes"
+   },
+   "wait": 300
+  },
+  {
+   "type": {
+    "into": "input[name=title]",
+    "text": "Festa da Luiza"
+   },
+   "wait": 200
+  },
+  {
+   "fill": {
+    "into": "input[name=eventDate]",
+    "value": "2027-01-17T10:00"
+   },
+   "wait": 500
+  },
+  {
+   "click": "main button:has-text('Criar')",
+   "wait": 2200
+  },
+  {
+   "click": "main a:has-text('Festa da Luiza')",
+   "wait": 2000
+  },
+  {
+   "select": {
+    "from": "main select[name=objectId]",
+    "index": 6
+   },
+   "caption": "Só reserva o que está livre na data",
+   "wait": 600
+  },
+  {
+   "click": "main button:has-text('Reservar 1 un.')",
+   "wait": 2000
+  },
+  {
+   "select": {
+    "from": "main select[name=objectId]",
+    "index": 3
+   },
+   "wait": 500
+  },
+  {
+   "click": "main button:has-text('Reservar 1 un.')",
+   "wait": 2500
+  },
+  {
+   "click": "aside nav a[href='/app/catalog']",
+   "caption": "Catálogo: o que você aluga e por quanto",
+   "wait": 2500
+  },
+  {
+   "scroll": 900,
+   "wait": 600,
+   "caption": "Item novo, com foto"
+  },
+  {
+   "type": {
+    "into": "input[name=name]",
+    "text": "Kit mesa de doces"
+   },
+   "wait": 200
+  },
+  {
+   "type": {
+    "into": "textarea[name=description]",
+    "text": "Mesa decorada com suportes"
+   },
+   "wait": 200
+  },
+  {
+   "type": {
+    "into": "input[name=rentPrice]",
+    "text": "130,00"
+   },
+   "wait": 200
+  },
+  {
+   "upload": {
+    "into": "input[name=image]",
+    "file": "foto.png"
+   },
+   "wait": 600
+  },
+  {
+   "click": "main button:has-text('Criar')",
+   "wait": 2500
+  },
+  {
+   "click": "aside nav a[href='/app/inventory']",
+   "caption": "Estoque: cada peça com código e situação",
+   "wait": 2500
   },
   {
    "scroll": 500,
+   "wait": 1800
+  },
+  {
+   "scroll": 1500,
+   "wait": 600
+  },
+  {
+   "select": {
+    "from": "main select[name=objectId]",
+    "index": 4
+   },
+   "caption": "Comprou mais? Cadastre a unidade",
+   "wait": 400
+  },
+  {
+   "type": {
+    "into": "input[name=identifier]",
+    "text": "KIT-01"
+   },
+   "wait": 300
+  },
+  {
+   "click": "main button:has-text('Adicionar')",
+   "wait": 2200
+  },
+  {
+   "click": "aside nav a[href='/app/maintenance']",
+   "caption": "Quebrou ou sujou? A peça sai da agenda",
+   "wait": 2200
+  },
+  {
+   "select": {
+    "from": "main select[name=itemId]",
+    "index": 2
+   },
+   "wait": 400
+  },
+  {
+   "select": {
+    "from": "main select[name=type]",
+    "label": "Limpeza"
+   },
+   "wait": 300
+  },
+  {
+   "type": {
+    "into": "textarea[name=description]",
+    "text": "Lavar antes do próximo aluguel"
+   },
+   "wait": 200
+  },
+  {
+   "click": "main button:has-text('Registrar')",
+   "wait": 2200
+  },
+  {
+   "scroll": -800,
+   "wait": 500
+  },
+  {
+   "click": "main button:has-text('Concluir') >> nth=0",
+   "caption": "Resolveu, volta a ficar disponível",
+   "wait": 2500
+  },
+  {
+   "click": "aside nav a[href='/app/team']",
+   "caption": "Equipe com acessos separados",
+   "wait": 2500
+  },
+  {
+   "click": "aside button:has-text('Sair')",
+   "caption": "Quem entrega vê só o necessário",
+   "wait": 1800
+  },
+  {
+   "goto": "/login",
+   "caption": "Acesso de quem entrega e monta",
    "wait": 1200
+  },
+  {
+   "type": {
+    "into": "input[type=email]",
+    "text": "staff@festanaagenda.app"
+   },
+   "wait": 200
+  },
+  {
+   "type": {
+    "into": "input[type=password]",
+    "text": "demo1234"
+   },
+   "wait": 300
+  },
+  {
+   "click": "button[type=submit]",
+   "wait": 2500,
+   "waitFor": "main h1:has-text('Painel')"
+  },
+  {
+   "caption": "Festas, clientes, estoque e manutenção",
+   "wait": 3500
+  },
+  {
+   "caption": "Festa na Agenda: itens na festa, controle na locadora",
+   "wait": 2500
   }
  ]
 }

@@ -28,7 +28,7 @@ export default async function LandingPage() {
                   Entrar
                 </Link>
                 <Link href={isDemo ? "/login" : "/register"} className="rounded-full bg-brand px-4 py-2 text-white">
-                  {isDemo ? "Ver demonstração" : "Trial 14 dias"}
+                  {isDemo ? "Ver demonstração" : "Testar 14 dias"}
                 </Link>
               </>
             )}
@@ -40,8 +40,8 @@ export default async function LandingPage() {
             Itens na festa. Controle na locadora.
           </h1>
           <p className="mt-5 max-w-xl text-lg text-muted">
-            Clientes, catálogo, unidades físicas, reservas por data, manutenção e
-            cobrança — assinatura SaaS + Checkout Stripe para o cliente pagar o aluguel.
+            Clientes, reservas por data, entregas, consertos e pagamentos num só
+            lugar. E uma vitrine para o cliente pedir pela internet.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
@@ -67,8 +67,8 @@ export default async function LandingPage() {
         <section className="mt-24 grid gap-6 sm:grid-cols-3">
           {[
             ["Reservas por data", "Item só entra na festa se estiver livre no calendário."],
-            ["Entrega e devolução", "RESERVED → DELIVERED → RETURNED, com status do estoque."],
-            ["Dois Stripes", "Assinatura da locadora + link de pagamento do aluguel."],
+            ["Entrega e devolução", "Reservado, entregue e devolvido: você sabe onde está cada peça."],
+            ["Loja online", "O cliente escolhe os itens e a data e manda o pedido."],
           ].map(([t, d]) => (
             <div key={t} className="rounded-2xl border border-border bg-card/80 p-5">
               <h2 className="font-display text-xl">{t}</h2>
@@ -83,13 +83,13 @@ export default async function LandingPage() {
             <PlanCard
               name="Essencial"
               price="R$ 129"
-              items={["Até 200 itens", "5 usuários", "80 festas/mês", "Stripe aluguel"]}
+              items={["Até 200 itens", "5 usuários", "80 festas/mês", "Pagamento online"]}
             />
             <PlanCard
               name="Profissional"
               price="R$ 249"
               highlight
-              items={["Até 2000 itens", "30 usuários", "500 festas/mês", "Multi-equipe"]}
+              items={["Até 2000 itens", "30 usuários", "500 festas/mês", "Várias equipes"]}
             />
           </div>
         </section>
@@ -129,7 +129,7 @@ function PlanCard({
         href={isDemo ? "/login" : "/register"}
         className="mt-6 inline-block rounded-full bg-brand px-5 py-2.5 text-sm text-white"
       >
-        {isDemo ? "Ver demonstração" : "Trial"}
+        {isDemo ? "Ver demonstração" : "Testar 14 dias"}
       </Link>
     </div>
   );

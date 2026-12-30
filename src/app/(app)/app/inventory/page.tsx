@@ -1,3 +1,4 @@
+import { itemStatusLabel } from "@/lib/labels";
 import { requireOrgAccess } from "@/lib/session";
 import { prisma } from "@/lib/db";
 import { createInventoryItemAction } from "@/actions/domain";
@@ -27,9 +28,9 @@ export default async function InventoryPage() {
           <thead className="border-b border-border text-muted">
             <tr>
               <th className="px-4 py-3">Foto</th>
-              <th className="px-4 py-3">ID</th>
+              <th className="px-4 py-3">Código</th>
               <th className="px-4 py-3">Tipo</th>
-              <th className="px-4 py-3">Status</th>
+              <th className="px-4 py-3">Situação</th>
             </tr>
           </thead>
           <tbody>
@@ -47,7 +48,7 @@ export default async function InventoryPage() {
                   </td>
                   <td className="px-4 py-3 font-mono text-xs">{i.identifier}</td>
                   <td className="px-4 py-3">{i.object.name}</td>
-                  <td className="px-4 py-3">{i.status}</td>
+                  <td className="px-4 py-3">{itemStatusLabel[i.status]}</td>
                 </tr>
               );
             })}

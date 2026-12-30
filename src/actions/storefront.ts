@@ -52,9 +52,9 @@ export async function placeStorefrontOrder(formData: FormData) {
     data: {
       organizationId: org.id,
       clientId: client.id,
-      title: `Pedido vitrine — ${name}`,
+      title: `Pedido da loja — ${name}`,
       eventDate: date,
-      notes: notes || "Pedido via /loja",
+      notes: notes || "Pedido feito pela loja online",
     },
   });
 

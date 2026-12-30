@@ -1,3 +1,4 @@
+import { roleLabel } from "@/lib/labels";
 import { requireRole } from "@/lib/session";
 import { prisma } from "@/lib/db";
 import { addMemberAction } from "@/actions/domain";
@@ -23,7 +24,7 @@ export default async function TeamPage() {
               <div className="font-medium">{m.user.name}</div>
               <div className="text-muted">{m.user.email}</div>
             </div>
-            <span className="text-muted">{m.role}</span>
+            <span className="text-muted">{roleLabel[m.role]}</span>
           </li>
         ))}
       </ul>
@@ -33,7 +34,7 @@ export default async function TeamPage() {
         <input name="email" type="email" required placeholder="E-mail" className="w-full rounded-xl border px-3 py-2 text-sm" />
         <input name="password" type="password" required placeholder="Senha" className="w-full rounded-xl border px-3 py-2 text-sm" />
         <select name="role" className="w-full rounded-xl border px-3 py-2 text-sm" defaultValue="STAFF">
-          <option value="STAFF">Staff</option>
+          <option value="STAFF">Equipe (entrega e montagem)</option>
           <option value="MANAGER">Gerente</option>
         </select>
         <button type="submit" className="rounded-xl bg-brand px-4 py-2 text-sm text-white">

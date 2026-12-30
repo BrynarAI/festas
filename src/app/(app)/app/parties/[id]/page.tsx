@@ -1,3 +1,4 @@
+import { assignmentStatusLabel, paymentMethodLabel, paymentStatusLabel } from "@/lib/labels";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireOrgAccess } from "@/lib/session";
@@ -52,13 +53,13 @@ export default async function PartyDetailPage({
         <h1 className="mt-2 font-display text-3xl">{party.title || party.client.name}</h1>
         <p className="text-muted">
           {party.client.name} · {party.eventDate.toLocaleString("pt-BR")} ·{" "}
-          {party.paymentStatus}
+          {paymentStatusLabel[party.paymentStatus]}
         </p>
       </div>
 
       {sp.paid && (
         <p className="rounded-xl bg-ok/10 px-4 py-3 text-sm text-ok">
-          Pagamento Stripe recebido (sincronize via webhook se ainda não refletir).
+          Pagamento online recebido.
         </p>
       )}
 
@@ -84,16 +85,16 @@ export default async function PartyDetailPage({
                   {a.item.object.name} · {a.item.identifier}
                 </div>
                 <div className="text-muted">
-                  {formatBRL(a.unitPriceCents)} · {a.status}
+                  {formatBRL(a.unitPriceCents)} · {assignmentStatusLabel[a.status]}
                 </div>
               </div>
               <form action={updateAssignmentStatusAction} className="flex gap-2">
                 <input type="hidden" name="id" value={a.id} />
                 <select name="status" defaultValue={a.status} className="rounded border px-2 py-1 text-xs">
-                  <option value="RESERVED">RESERVED</option>
-                  <option value="DELIVERED">DELIVERED</option>
-                  <option value="RETURNED">RETURNED</option>
-                  <option value="CANCELED">CANCELED</option>
+                  <option value="RESERVED">Reservado</option>
+                  <option value="DELIVERED">Entregue</option>
+                  <option value="RETURNED">Devolvido</option>
+                  <option value="CANCELED">Cancelado</option>
                 </select>
                 <button type="submit" className="rounded bg-brand px-2 py-1 text-xs text-white">
                   OK
@@ -127,7 +128,7 @@ export default async function PartyDetailPage({
             {party.payments.map((p) => (
               <li key={p.id} className="flex justify-between">
                 <span>
-                  {p.method} · {p.receivedAt.toLocaleDateString("pt-BR")}
+                  {paymentMethodLabel[p.method]} · {p.receivedAt.toLocaleDateString("pt-BR")}
                 </span>
                 <span>{formatBRL(p.amountCents)}</span>
               </li>
@@ -147,11 +148,11 @@ export default async function PartyDetailPage({
             </button>
           </form>
         </div>
+        {stripeOk && (
         <div className="rounded-2xl border border-border bg-card p-5">
-          <h2 className="font-display text-xl">Cobrar no Stripe</h2>
+          <h2 className="font-display text-xl">Cobrar online</h2>
           <p className="mt-2 text-sm text-muted">
-            Gera Checkout one-time do valor em aberto ({formatBRL(due)}) para o
-            cliente pagar o aluguel online.
+            Gera um link para o cliente pagar o valor em aberto ({formatBRL(due)}).
           </p>
           <form
             className="mt-4"
@@ -162,16 +163,14 @@ export default async function PartyDetailPage({
           >
             <button
               type="submit"
-              disabled={!stripeOk || due <= 0}
+              disabled={due <= 0}
               className="rounded-xl bg-brand px-4 py-2 text-sm text-white disabled:opacity-50"
             >
-              Abrir Checkout do aluguel
+              Gerar link de pagamento
             </button>
           </form>
-          {!stripeOk && (
-            <p className="mt-2 text-xs text-muted">Configure STRIPE_* no .env</p>
-          )}
         </div>
+        )}
       </section>
 
       {party.notes && (
