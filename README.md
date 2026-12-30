@@ -1,8 +1,12 @@
 # Festa na Agenda
 
-![Demonstração do Festa na Agenda](docs/demo.gif)
+**Gestão para locadoras de festa: catálogo, estoque, manutenção e vitrine para pedidos por data.**
 
-Roteiro da gravação em [`demo/tour.json`](demo/tour.json).
+[Abrir a demo](https://festanaagenda.jezreel.dev) · [Sobre o projeto](https://jezreel.dev/projetos/festas)
+
+> Em desenvolvimento: parte dos recursos ainda é simulada ou está incompleta.
+
+![Demonstração do Festa na Agenda](docs/demo.gif)
 
 SaaS para **locadoras de festa** + vitrine pública em **`/loja`** (URL fixa, uma loja).
 
