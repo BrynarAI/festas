@@ -1,5 +1,7 @@
+import { Brand } from "@/components/brand";
 import Link from "next/link";
 import { auth } from "@/lib/auth";
+import { demoAccount, isDemo } from "@/lib/demo";
 
 export default async function LandingPage() {
   const session = await auth();
@@ -14,7 +16,7 @@ export default async function LandingPage() {
       />
       <div className="relative mx-auto max-w-5xl px-4 py-8 sm:px-6">
         <header className="flex items-center justify-between">
-          <span className="font-display text-3xl text-brand-dark">Festas</span>
+          <span className="font-display text-3xl text-brand-dark"><Brand /></span>
           <div className="flex gap-3 text-sm">
             {session ? (
               <Link href="/app/dashboard" className="rounded-full bg-brand px-4 py-2 text-white">
@@ -25,8 +27,8 @@ export default async function LandingPage() {
                 <Link href="/login" className="rounded-full px-4 py-2">
                   Entrar
                 </Link>
-                <Link href="/register" className="rounded-full bg-brand px-4 py-2 text-white">
-                  Trial 14 dias
+                <Link href={isDemo ? "/login" : "/register"} className="rounded-full bg-brand px-4 py-2 text-white">
+                  {isDemo ? "Ver demonstração" : "Trial 14 dias"}
                 </Link>
               </>
             )}
@@ -43,10 +45,10 @@ export default async function LandingPage() {
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
-              href="/register"
+              href={isDemo ? "/login" : "/register"}
               className="rounded-full bg-brand px-6 py-3 text-sm font-medium text-white"
             >
-              Começar grátis
+              {isDemo ? "Entrar na demonstração" : "Começar grátis"}
             </Link>
             <a href="#precos" className="rounded-full border border-border bg-card px-6 py-3 text-sm">
               Ver planos
@@ -55,6 +57,11 @@ export default async function LandingPage() {
               Ver loja
             </Link>
           </div>
+          {isDemo && (
+            <p className="mt-4 text-sm text-muted">
+              Demonstração somente leitura: {demoAccount.email} · senha {demoAccount.password}
+            </p>
+          )}
         </section>
 
         <section className="mt-24 grid gap-6 sm:grid-cols-3">
@@ -119,10 +126,10 @@ function PlanCard({
         ))}
       </ul>
       <Link
-        href="/register"
+        href={isDemo ? "/login" : "/register"}
         className="mt-6 inline-block rounded-full bg-brand px-5 py-2.5 text-sm text-white"
       >
-        Trial
+        {isDemo ? "Ver demonstração" : "Trial"}
       </Link>
     </div>
   );

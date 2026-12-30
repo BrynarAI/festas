@@ -1,4 +1,4 @@
-# Festas
+# Festa na Agenda
 
 SaaS para **locadoras de festa** + vitrine pública em **`/loja`** (URL fixa, uma loja).
 
@@ -8,7 +8,7 @@ SaaS para **locadoras de festa** + vitrine pública em **`/loja`** (URL fixa, um
 |-----|------|--------|
 | `/app/*` | Locadora | Admin: catálogo, estoque, festas, manutenção, equipe |
 | `/loja` | Cliente final | Ecommerce de aluguel: escolher data, itens, pedido (+ Stripe) |
-| `/billing` | OWNER | Assinatura SaaS do Festas |
+| `/billing` | OWNER | Assinatura SaaS do Festa na Agenda |
 
 `STOREFRONT_ORG_SLUG` no `.env` aponta qual Organization alimenta `/loja` (ex.: `locadora-alegria`).
 
@@ -53,4 +53,4 @@ npm run db:seed
 npm run dev
 ```
 
-Demo: `dono@festas.app` / `demo1234` · vitrine: http://localhost:3000/loja
+Demo: `dono@festanaagenda.app` / `demo1234` · vitrine: http://localhost:3000/loja

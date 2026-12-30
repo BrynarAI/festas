@@ -1,3 +1,4 @@
+import { Brand } from "@/components/brand";
 import Link from "next/link";
 import { logoutAction } from "@/actions/auth";
 import type { MembershipRole } from "@/generated/prisma/client";
@@ -30,7 +31,7 @@ export function AppShell({
       <aside className="border-b border-border bg-brand-dark text-white lg:border-b-0">
         <div className="px-5 py-6">
           <Link href="/app/dashboard" className="font-display text-2xl tracking-tight">
-            Festas
+            <Brand />
           </Link>
           <p className="mt-1 truncate text-sm text-white/70">{orgName}</p>
         </div>
