@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Festas — aluguel de itens para eventos",
+  metadataBase: new URL(process.env.AUTH_URL ?? "https://festanaagenda.jezreel.dev"),
+  title: "Festa na Agenda — sistema para locadora de festa",
+  alternates: { canonical: "/" },
   description:
     "SaaS para locadoras de festa: clientes, estoque, reservas, manutenção e cobrança Stripe.",
 };

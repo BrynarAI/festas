@@ -1,3 +1,4 @@
+import { Brand } from "@/components/brand";
 import Link from "next/link";
 import { getStorefrontOrganization } from "@/lib/storefront";
 import { prisma } from "@/lib/db";
@@ -44,7 +45,7 @@ export default async function LojaPage() {
       <div className="border-b border-border bg-card">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
           <Link href="/" className="font-display text-2xl text-brand-dark">
-            Festas
+            <Brand />
           </Link>
           <Link href="/login" className="text-sm text-muted">
             Área da locadora
