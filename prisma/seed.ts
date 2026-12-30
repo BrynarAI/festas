@@ -61,7 +61,7 @@ async function main() {
         name,
         description,
         rentPriceCents: price,
-        imageUrl: `/catalog/${img}.svg`,
+        imageUrl: `/catalog/${img}.webp`,
       },
     });
     const items = [];
