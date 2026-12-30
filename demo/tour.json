@@ -1,0 +1,60 @@
+{
+ "name": "festanaagenda-tour",
+ "baseUrl": "https://festanaagenda.jezreel.dev",
+ "gifFps": 8,
+ "steps": [
+  {
+   "goto": "/",
+   "caption": "Festa na Agenda: sistema para locadora de festa",
+   "wait": 1500
+  },
+  {
+   "click": "a[href='/login']",
+   "caption": "Entre com a conta de demonstração",
+   "wait": 1500
+  },
+  {
+   "type": {
+    "into": "input[type=email]",
+    "text": "dono@festanaagenda.app"
+   },
+   "wait": 200
+  },
+  {
+   "type": {
+    "into": "input[type=password]",
+    "text": "demo1234"
+   },
+   "wait": 300
+  },
+  {
+   "click": "button[type=submit]",
+   "wait": 2000,
+   "waitFor": "nav"
+  },
+  {
+   "click": "a[href='/app/parties']",
+   "caption": "As festas marcadas",
+   "wait": 1500
+  },
+  {
+   "click": "a[href='/app/catalog']",
+   "caption": "O catálogo do que você aluga",
+   "wait": 1500
+  },
+  {
+   "click": "a[href='/app/inventory']",
+   "caption": "Cada peça e a situação dela",
+   "wait": 1500
+  },
+  {
+   "goto": "/loja",
+   "caption": "A vitrine onde o cliente faz o pedido",
+   "wait": 1500
+  },
+  {
+   "scroll": 500,
+   "wait": 1200
+  }
+ ]
+}

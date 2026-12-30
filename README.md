@@ -1,5 +1,9 @@
 # Festa na Agenda
 
+![Demonstração do Festa na Agenda](docs/demo.gif)
+
+Roteiro da gravação em [`demo/tour.json`](demo/tour.json).
+
 SaaS para **locadoras de festa** + vitrine pública em **`/loja`** (URL fixa, uma loja).
 
 ## Duas faces
